@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="submitComplaint">Submit complaint</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body onload="restoreSession()">
+  <div class="container">
+    <div class="card">
+      <div style="display:flex;gap:8px;align-items:center;justify-content:flex-end;">
+        <select id="lang-select" onchange="changeLang(this.value)">
+          <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="ta">தமிழ்</option>
+        </select>
+        <select id="theme-select" onchange="changeTheme(this.value)">
+          <option value="dark">Dark</option><option value="light">Light</option>
+        </select>
+      </div>
+      <h2 data-i18n="submitComplaint">Submit complaint</h2>
+      <label data-i18n="type">Type</label>
+      <select id="co-type">
+        <option value="sanitation">Sanitation</option>
+        <option value="water">Water</option>
+        <option value="electricity">Electricity</option>
+        <option value="safety">Safety</option>
+        <option value="other">Other</option>
+      </select>
+      <label data-i18n="description">Description</label>
+      <textarea id="co-desc" placeholder="Describe your issue (min 10 chars)"></textarea>
+      <label><input type="checkbox" id="co-anon"> <span data-i18n="anonymous">Submit anonymously</span></label>
+      <label>Attachments (png, jpg, gif, pdf)</label>
+      <input id="co-files" type="file" multiple accept=".png,.jpg,.jpeg,.gif,.pdf">
+      <button id="submitBtn" data-i18n="submit">Submit</button>
+      <small id="co-msg"></small>
+      <div class="actions">
+        <button onclick="window.location.href='dashboard.html'" data-i18n="back">Back</button>
+      </div>
+    </div>
+  </div>
+  <script src="assets/ui.js" defer></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", () => {
+      i18n(); applyTheme();
+      document.getElementById("submitBtn").addEventListener("click", submitComplaint);
+    });
+  </script>
+</body>
+</html>

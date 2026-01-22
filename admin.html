@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="updateStatus">Update status</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body onload="restoreSession()">
+  <div class="container">
+    <div class="card">
+      <div style="display:flex;gap:8px;align-items:center;justify-content:flex-end;">
+        <select id="lang-select" onchange="changeLang(this.value)">
+          <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="ta">தமிழ்</option>
+        </select>
+        <select id="theme-select" onchange="changeTheme(this.value)">
+          <option value="dark">Dark</option><option value="light">Light</option>
+        </select>
+      </div>
+      <h2 data-i18n="updateStatus">Update status</h2>
+      <label data-i18n="complaintId">Complaint ID</label>
+      <input id="ad-id" placeholder="c-xxxxxxx">
+      <label data-i18n="status">Status</label>
+      <select id="ad-status">
+        <option value="submitted">submitted</option>
+        <option value="under_review">under_review</option>
+        <option value="in_progress">in_progress</option>
+        <option value="resolved">resolved</option>
+        <option value="rejected">rejected</option>
+      </select>
+      <label data-i18n="note">Note</label>
+      <textarea id="ad-note" placeholder="Optional note"></textarea>
+      <button id="updateBtn" data-i18n="update">Update</button>
+      <small id="ad-msg"></small>
+      <div class="actions">
+        <button onclick="window.location.href='dashboard.html'" data-i18n="back">Back</button>
+      </div>
+    </div>
+  </div>
+  <script src="assets/ui.js" defer></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", () => {
+      i18n(); applyTheme();
+      document.getElementById("updateBtn").addEventListener("click", updateStatus);
+    });
+  </script>
+</body>
+</html>

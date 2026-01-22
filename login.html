@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="login">Login</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;">
+        <div class="health" id="health"></div>
+        <div style="display:flex;gap:8px;">
+          <select id="lang-select" onchange="changeLang(this.value)">
+            <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="ta">தமிழ்</option>
+          </select>
+          <select id="theme-select" onchange="changeTheme(this.value)">
+            <option value="dark">Dark</option><option value="light">Light</option>
+          </select>
+        </div>
+      </div>
+      <h1 data-i18n="login">Login</h1>
+      <input id="li-user" placeholder="Email or Username" data-i18n="emailOrUser">
+      <input id="li-pass" type="password" placeholder="Password" data-i18n="password">
+      <button id="loginBtn" data-i18n="login">Login</button>
+      <small id="li-msg"></small>
+      <div class="actions">
+        <button onclick="window.location.href='signup.html'" data-i18n="signup">Sign up</button>
+      </div>
+    </div>
+  </div>
+  <script src="assets/ui.js" defer></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", () => {
+      restoreSession();
+      document.getElementById("loginBtn").addEventListener("click", login);
+    });
+  </script>
+</body>
+</html>

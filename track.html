@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="trackComplaint">Track complaint</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body onload="restoreSession()">
+  <div class="container">
+    <div class="card">
+      <div style="display:flex;gap:8px;align-items:center;justify-content:flex-end;">
+        <select id="lang-select" onchange="changeLang(this.value)">
+          <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="ta">தமிழ்</option>
+        </select>
+        <select id="theme-select" onchange="changeTheme(this.value)">
+          <option value="dark">Dark</option><option value="light">Light</option>
+        </select>
+      </div>
+      <h2 data-i18n="trackComplaint">Track complaint</h2>
+      <label data-i18n="complaintId">Complaint ID</label>
+      <input id="tr-id" placeholder="c-xxxxxxx">
+      <button id="trackBtn" data-i18n="trackComplaint">Track complaint</button>
+      <div id="tr-result"></div>
+      <div class="actions">
+        <button onclick="window.location.href='dashboard.html'" data-i18n="back">Back</button>
+      </div>
+    </div>
+  </div>
+  <script src="assets/ui.js" defer></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", () => {
+      i18n(); applyTheme();
+      document.getElementById("trackBtn").addEventListener("click", trackComplaint);
+    });
+  </script>
+</body>
+</html>

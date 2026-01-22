@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard • Grievance System</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body onload="restoreSession()">
+  <div class="container">
+    <div class="card">
+      <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;">
+        <h1>Dashboard</h1>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <div class="health" id="health"></div>
+          <small id="dash-token"></small>
+          <select id="lang-select" onchange="changeLang(this.value)">
+            <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="ta">தமிழ்</option>
+          </select>
+          <select id="theme-select" onchange="changeTheme(this.value)">
+            <option value="dark">Dark</option><option value="light">Light</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="citizen-only" onclick="window.location.href='submit.html'" data-i18n="submitComplaint">Submit complaint</button>
+      <button class="citizen-only" onclick="window.location.href='track.html'" data-i18n="trackComplaint">Track complaint</button>
+
+      <button class="staff-only" onclick="window.location.href='admin.html'" data-i18n="updateStatus">Update status</button>
+      <button class="staff-only" onclick="window.location.href='charts.html'" data-i18n="analytics">Analytics</button>
+      <div class="actions">
+        <button class="staff-only" onclick="exportComplaints('csv')" data-i18n="exportCSV">Export CSV</button>
+        <button class="staff-only" onclick="exportComplaints('json')">Export JSON</button>
+      </div>
+
+      <button onclick="logout()" data-i18n="logout">Logout</button>
+    </div>
+  </div>
+  <script src="assets/ui.js" defer></script>
+</body>
+</html>
